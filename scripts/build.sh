@@ -139,7 +139,7 @@ build_kernel() {
 
 	# Generate SELinux flask.h before parallel drivers/kernelsu build
 	# shellcheck disable=SC2086
-	make -j"$(nproc --all)" CC="$cc" $args security/selinux/flask.h || true
+	make -j"$(nproc --all)" CC="$cc" $args security/selinux/ || true
 
 	info "make ${args}"
 	# shellcheck disable=SC2086
