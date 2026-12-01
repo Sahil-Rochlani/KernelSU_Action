@@ -137,9 +137,11 @@ build_kernel() {
 	make -j"$(nproc --all)" CC=clang $args "${KERNEL_CONFIG}" \
 		|| die "defconfig generation failed"
 
-	# Generate SELinux flask.h before parallel drivers/kernelsu build
+	# Generate SELinux headers (flask.h / av_permissions.h) before parallel build
 	# shellcheck disable=SC2086
-	make -j"$(nproc --all)" CC="$cc" $args security/selinux/ || true
+	make -j"$(nproc --all)" CC="$cc" $args scripts/selinux/genheaders/
+	mkdir -p out/security/selinux
+	./out/scripts/selinux/genheaders/genheaders out/security/selinux/flask.h out/security/selinux/av_permissions.h
 
 	info "make ${args}"
 	# shellcheck disable=SC2086
