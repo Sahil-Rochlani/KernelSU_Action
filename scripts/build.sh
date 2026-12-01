@@ -143,6 +143,8 @@ build_kernel() {
 	mkdir -p out/security/selinux
 	./out/scripts/selinux/genheaders/genheaders out/security/selinux/flask.h out/security/selinux/av_permissions.h
 
+	sed -i '1i #define CONFIG_SECURITY_SELINUX_SIDTAB_HASH_BITS 9' security/selinux/ss/sidtab.h
+
 	info "make ${args}"
 	# shellcheck disable=SC2086
 	make -j"$(nproc --all)" CC="$cc" $args \
